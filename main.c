@@ -109,7 +109,7 @@ void DrawClusters(void) {
 
 signed main(void) {
     /* Map */
-    FILE * map_file = fopen("figure_1.pbm", "r");
+    FILE * map_file = fopen("documentation/figure_1.pbm", "r");
     int map_size = read_pnm_header(map_file, PNM_BIT_BINARY, &width, &height, NULL);
     map = (int*)malloc(map_size);
     read_pnm_data(map_file, PNM_BIT_BINARY, map);
