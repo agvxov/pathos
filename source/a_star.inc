@@ -1,13 +1,18 @@
 /* This include file follows the X macro pattern.
+ *
  * The following macros have to be defined correctly for it to work.
  *  STAR_NAME - a postfix for global unique identifiers
  *  USER_TYPE    - typename for arbitrary user data, alternative to void*
+ *
  * Along with the following possibly macro (recommended) functions:
  *  AT(s)        - map spacial_t to local buffer index
  *  FROM()       - 
- *
+ *  STAR_ALLOC(n)
  *  H(s, e)      - heuristic function for A*; has default
- * STAR_ALLOC(n)
+ *
+ *  DIRECTIONS_BEGIN
+ *  DIRECTIONS_NEXT(iterator)
+ *  DIRECTIONS_END
  */
 
 #ifndef H
@@ -97,7 +102,11 @@ spacial_vector a_star_clustered(
 
         kl_remove(open_nodes, min_iter);
 
-        for (const direction_fn * d_fn = directions; *d_fn != NULL; d_fn++) {
+        for (
+          const direction_fn * d_fn = DIRECTIONS_BEGIN;
+          *d_fn != DIRECTIONS_END;
+          DIRECTIONS_NEXT(d_fn)
+        ) {
             spacial_t potential_node = (*d_fn)(current_node);
 
             if (!IS_WITHIN_BOUNDS(potential_node, user_data)
@@ -111,16 +120,16 @@ spacial_vector a_star_clustered(
                 costs[AT_(potential_node)]     = tentative_cost;
                 fscore[AT_(potential_node)]    = tentative_cost + H(potential_node, end);
 
-                bool alread_in_list = false;
+                bool already_in_list = false;
                 for (kliter_t(spacial_t) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
                     if (kl_d(i).x == potential_node.x
                     &&  kl_d(i).y == potential_node.y) {
-                        alread_in_list = true;
+                        already_in_list = true;
                         break;
                     }
                 }
 
-                if (!alread_in_list) {
+                if (!already_in_list) {
                     kl_add(spacial_t, open_nodes, potential_node);
                 }
                 //kl_add(spacial_t, open_nodes, potential_node);

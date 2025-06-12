@@ -84,6 +84,9 @@ const direction_fn directions[] = { up, down, left, right, NULL };
 };
 #define IS_WITHIN_BOUNDS       is_within_bounds
 #define IS_BLANK               my_clustered_is_blank
+#define DIRECTIONS_BEGIN   directions
+#define DIRECTIONS_NEXT(i) i++
+#define DIRECTIONS_END     NULL
 
 void DrawTileLine(spacial_t a, spacial_t b) {
     int a_x = (a.x * TILE_SIZE) + (TILE_SIZE / 2);
