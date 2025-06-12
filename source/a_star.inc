@@ -15,6 +15,7 @@
  *  DIRECTIONS_END
  */
 
+// --- Defaults
 #ifndef H
 #  define H(s, e)   abs(e.x - s.x) + abs(e.y - s.y)
 #endif
@@ -23,9 +24,11 @@
 #  define STAR_ALLOC malloc
 #endif
 
+// --- Assertions
 #include <assert.h>
 #define AT_(s) (assert(AT(s) >= 0l && (size_t)AT(s) < n_tiles), AT(s))
 
+// --- Core
 #include <klist.h>
 #include <limits.h>
 
@@ -132,7 +135,6 @@ spacial_vector a_star_clustered(
                 if (!already_in_list) {
                     kl_add(spacial_t, open_nodes, potential_node);
                 }
-                //kl_add(spacial_t, open_nodes, potential_node);
             }
         }
     }
