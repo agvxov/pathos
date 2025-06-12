@@ -2,13 +2,16 @@
  *
  * The following macros have to be defined correctly for it to work.
  *  STAR_NAME - a postfix for global unique identifiers
- *  USER_TYPE    - typename for arbitrary user data, alternative to void*
+ *  USER_TYPE - typename for arbitrary user data, alternative to void*
  *
  * Along with the following possibly macro (recommended) functions:
  *  AT(s)        - map spacial_t to local buffer index
  *  FROM()       - 
- *  STAR_ALLOC(n)
+ *
  *  H(s, e)      - heuristic function for A*; has default
+ *
+ *  STAR_ALLOC(n)
+ *  STAR_FREE(p)
  *
  *  DIRECTIONS_BEGIN
  *  DIRECTIONS_NEXT(iterator)
@@ -16,12 +19,19 @@
  */
 
 // --- Defaults
+#ifndef USER_TYPE
+#  define USER_TYPE void*
+#endif
 #ifndef H
 #  define H(s, e)   abs(e.x - s.x) + abs(e.y - s.y)
 #endif
 #ifndef STAR_ALLOC
-//#  define STAR_ALLOC(n) alloca
 #  define STAR_ALLOC malloc
+#  define STAR_FREE  free
+/* Recommendation if allowed:
+#  define STAR_ALLOC(n) alloca
+#  define STAR_FREE(p)
+*/
 #endif
 
 // --- Assertions
@@ -59,6 +69,8 @@ spacial_vector a_star_clustered(
     const size_t n_tiles,
     [[maybe_unused]] USER_TYPE user_data
 ) {
+    spacial_vector r;
+
     assert(n_tiles > 0);
 
     int * come_from = (int*)STAR_ALLOC(n_tiles*sizeof(int));
@@ -100,7 +112,8 @@ spacial_vector a_star_clustered(
         if (current_node.x == end.x
         &&  current_node.y == end.y) {
             kl_destroy(open_nodes);
-            return CONSTRUCT_STAR_NAME(start, end, come_from, user_data);
+            r = CONSTRUCT_STAR_NAME(start, end, come_from, user_data);
+            goto end;
         }
 
         kl_remove(open_nodes, min_iter);
@@ -139,10 +152,14 @@ spacial_vector a_star_clustered(
         }
     }
 
-    kl_destroy(open_nodes);
+    kv_init(r); // No path, empty return
 
-    spacial_vector r;
-    kv_init(r);
+  end:
+    kl_destroy(open_nodes);
+    STAR_FREE(come_from);
+    STAR_FREE(costs);
+    STAR_FREE(fscore);
+
     return r;
 }
 
