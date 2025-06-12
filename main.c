@@ -1,4 +1,4 @@
-// @BAKE $CC -o $*.out $@ plumblism/source/plumblism.c -std=c23 -Wall -Wextra -Wpedantic -lm -ldictate -lraylib -lgvc -lcgraph -fstack-usage -ggdb
+// @BAKE $CC -o $*.out $@ plumblism/source/plumblism.c -std=c23 -Wall -Wextra -Wpedantic -lm -ldictate -lraylib -lgvc -lcgraph -ggdb
 #include <stdlib.h>
 #include <raylib.h>
 #include <kvec.h>
