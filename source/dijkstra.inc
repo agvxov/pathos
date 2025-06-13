@@ -55,13 +55,13 @@ spacial_vector dijkstra(
 
     memset(visited, false, sizeof(bool)*n_tiles);
 
-    for (int i = 0; i < n_tiles; i++) {
+    for (size_t i = 0; i < n_tiles; i++) {
         costs[i] = (!IS_BLANK(TO(i), user_data)) * 1000 + 1;
     }
     costs[AT_(start)] = 0;
     costs[AT_(end)]   = 0;
 
-    for (int i = 0; i < n_tiles; i++) {
+    for (size_t i = 0; i < n_tiles; i++) {
         distances[i] = INT_MAX;
     }
     distances[AT_(start)] = 0;
@@ -89,10 +89,9 @@ spacial_vector dijkstra(
 
         visited[AT_(current_node)] = true;
 
-        spacial_t m;
         int n = INT_MAX;
         int h;
-        for (int i = 0; i < n_tiles; i++) {
+        for (size_t i = 0; i < n_tiles; i++) {
             if (!visited[i]
             &&  distances[i] < n) {
                 n = distances[i];

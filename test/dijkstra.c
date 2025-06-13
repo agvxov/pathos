@@ -1,4 +1,4 @@
-// @BAKE gcc -Iplumblism/source/ -I../source/ -o $*.out $@ plumblism/source/plumblism.c -lm -lraylib -ggdb
+// @BAKE gcc -Iplumblism/source/ -I../source/ -o $*.out $@ plumblism/source/plumblism.c -lm -lraylib -ggdb -Wall -Wextra -Wpedantic
 #include <stdio.h>
 
 #include <kvec.h>
