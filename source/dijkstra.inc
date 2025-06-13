@@ -20,7 +20,7 @@ spacial_vector construct_dijkstra_path(spacial_t start, spacial_t end, int * dis
           DIRECTIONS_NEXT(d_fn)
         ) {
             spacial_t node = (*d_fn)(kv_A(r, kv_size(r)-1));
-            if (is_within_bounds(node)) {
+            if (IS_WITHIN_BOUNDS(node)) {
                 if (distances[AT(node)] < min_distance) {
                     min_distance = distances[AT(node)];
                     hit_node = node;
@@ -69,7 +69,7 @@ spacial_vector dijkstra(
           DIRECTIONS_NEXT(d_fn)
         ) {
             spacial_t potential_node = (*d_fn)(current_node);
-            if (is_within_bounds(potential_node)) {
+            if (IS_WITHIN_BOUNDS(potential_node)) {
                 if (!visited[AT_(potential_node)]) {
                     int distance = distances[AT_(current_node)]
                                  + costs[AT_(potential_node)]
