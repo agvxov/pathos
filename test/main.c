@@ -18,7 +18,6 @@ int * map;
 
 const int cluster_size = 10;
 
-#define COMA ,
 #define OFF(a, n) a[n]
 
 typedef struct {
