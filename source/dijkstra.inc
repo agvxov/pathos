@@ -49,6 +49,8 @@ spacial_vector dijkstra(
     size_t n_tiles,
     [[maybe_unused]] USER_TYPE user_data
 ) {
+    spacial_vector r;
+
     bool * visited   = (bool*)ALLOC(n_tiles*sizeof(bool));
     int  * costs     = (int*)ALLOC(n_tiles*sizeof(int));
     int  * distances = (int*)DISTANCE_ALLOC(n_tiles*sizeof(int));
@@ -99,6 +101,11 @@ spacial_vector dijkstra(
             }
         }
 
+        if (n == INT_MAX) {
+            kv_init(r);
+            goto end;
+        }
+
         current_node = TO(h);
 
         if (CMP(current_node, end)) {
@@ -106,8 +113,9 @@ spacial_vector dijkstra(
         }
     }
 
-    auto r = construct_dijkstra_path(start, end, distances, user_data);
+    r = construct_dijkstra_path(start, end, distances, user_data);
  
+  end:
     FREE(visited);
     FREE(costs);
     DISTANCE_FREE(distances);
