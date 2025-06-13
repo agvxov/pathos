@@ -1,7 +1,11 @@
+#ifndef SPACIAL_T
 typedef struct {
   int x;
   int y;
 } spacial_t;
+#else
+#  define spacial_t SPACIAL_T
+#endif
 
 typedef kvec_t(spacial_t) spacial_vector;
 
