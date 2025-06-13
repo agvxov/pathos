@@ -47,6 +47,10 @@
 #  define DISTANCE_FREE  FREE
 #endif
 
+// --- Biased defaults
+#ifdef SIMPLE_TILE_MAP
+#endif
+
 // --- Assertions
 #include <assert.h>
 #define AT_(s) (assert(AT(s) >= 0l && (size_t)AT(s) < n_tiles), AT(s))
