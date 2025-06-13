@@ -54,7 +54,7 @@ signed main(void) {
     /**/
 
     /* Raylib */
-    InitWindow(W*TILE_SIZE, H*TILE_SIZE, "Pathos");
+    InitWindow(W*TILE_SIZE, H*TILE_SIZE, "Pathos - Dijkstra");
     SetTargetFPS(60);
     /**/
 
