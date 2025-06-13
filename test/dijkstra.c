@@ -12,7 +12,7 @@
 int W, H;
 int * buf = NULL;
 
-bool is_within_bounds(spacial_t s) {
+bool is_within_bounds(spacial_t s, [[maybe_unused]] void * d) {
     return !(s.x < 0
         ||   s.y < 0
         ||   s.x > W

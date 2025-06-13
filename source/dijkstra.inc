@@ -4,7 +4,12 @@
 
 #include "defaults.inc"
 
-spacial_vector construct_dijkstra_path(spacial_t start, spacial_t end, int * distances) {
+spacial_vector construct_dijkstra_path(
+    spacial_t start,
+    spacial_t end,
+    int * distances,
+    [[maybe_unused]] USER_TYPE user_data
+) {
     spacial_vector r;
     kv_init(r);
 
@@ -20,7 +25,7 @@ spacial_vector construct_dijkstra_path(spacial_t start, spacial_t end, int * dis
           DIRECTIONS_NEXT(d_fn)
         ) {
             spacial_t node = (*d_fn)(kv_A(r, kv_size(r)-1));
-            if (IS_WITHIN_BOUNDS(node)) {
+            if (IS_WITHIN_BOUNDS(node, user_data)) {
                 if (distances[AT(node)] < min_distance) {
                     min_distance = distances[AT(node)];
                     hit_node = node;
@@ -69,7 +74,7 @@ spacial_vector dijkstra(
           DIRECTIONS_NEXT(d_fn)
         ) {
             spacial_t potential_node = (*d_fn)(current_node);
-            if (IS_WITHIN_BOUNDS(potential_node)) {
+            if (IS_WITHIN_BOUNDS(potential_node, user_data)) {
                 if (!visited[AT_(potential_node)]) {
                     int distance = distances[AT_(current_node)]
                                  + costs[AT_(potential_node)]
@@ -102,7 +107,7 @@ spacial_vector dijkstra(
         }
     }
 
-    auto r = construct_dijkstra_path(start, end, distances);
+    auto r = construct_dijkstra_path(start, end, distances, user_data);
  
     FREE(visited);
     FREE(costs);
