@@ -53,7 +53,7 @@ spacial_vector dijkstra(
 
     bool * visited   = (bool*)ALLOC(n_tiles*sizeof(bool));
     int  * costs     = (int*)ALLOC(n_tiles*sizeof(int));
-    int  * distances = (int*)DISTANCE_ALLOC(n_tiles*sizeof(int));
+    int  * distances = (int*)(DISTANCE_ALLOC(n_tiles*sizeof(int)));
 
     memset(visited, false, sizeof(bool)*n_tiles);
 
