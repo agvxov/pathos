@@ -49,4 +49,4 @@
 
 // --- Assertions
 #include <assert.h>
-#define AT_(s) (assert(AT(s) >= 0l && (size_t)AT(s) < n_tiles), AT(s))
+#define AT_(s) ((assert(AT(s) >= 0l), assert((size_t)AT(s) < n_tiles)), AT(s))
