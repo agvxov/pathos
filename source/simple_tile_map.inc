@@ -1,3 +1,5 @@
+#include <kvec.h>
+
 #ifndef SPACIAL_T
 typedef struct {
   int x;

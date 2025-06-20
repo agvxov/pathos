@@ -1,7 +1,6 @@
 /* @BAKE
     gcc -c plumblism/source/plumblism.c
     gcc -Iplumblism/source/ -I../source/ -o $*.out $@ plumblism.o -lm -lraylib -ggdb -Wall -Wextra -Wpedantic
-    #g++ -std=c++23 -Iplumblism/source/ -I../source/ -o $*.out $@ plumblism.o -lm -lraylib -ggdb -Wall -Wextra -Wpedantic
    @STOP
 */
 #include "simple_tile_map.inc"
