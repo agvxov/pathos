@@ -5,7 +5,7 @@
 #include <klist.h>
 #include <limits.h>
 
-spacial_vector CONSTRUCT_STAR_NAME(
+spacial_vector NAME(construct_star)(
     spacial_t start,
     spacial_t end,
     int * come_from,
@@ -25,8 +25,7 @@ spacial_vector CONSTRUCT_STAR_NAME(
     return r;
 }
 
-//spacial_vector STAR_NAME (
-spacial_vector a_star_clustered(
+spacial_vector NAME(a_star) (
     const spacial_t start,
     const spacial_t end,
     const size_t n_tiles,
@@ -74,8 +73,7 @@ spacial_vector a_star_clustered(
 
         if (current_node.x == end.x
         &&  current_node.y == end.y) {
-            kl_destroy(open_nodes);
-            r = CONSTRUCT_STAR_NAME(start, end, come_from, user_data);
+            r = NAME(construct_star)(start, end, come_from, user_data);
             goto end;
         }
 

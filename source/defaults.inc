@@ -2,7 +2,7 @@
  * The following macros have to be defined correctly for it to work.
  *
  * # Common:
- *  NAME      - a postfix for global unique identifiers
+ *  NAME(x)   - a postfix for global unique identifiers
  *  USER_TYPE - typename for arbitrary user data, alternative to void*
  *  ALLOC(n)
  *  FREE(p)
@@ -24,6 +24,10 @@
  *  DIRECTIONS_NEXT(iterator)
  *  DIRECTIONS_END
  */
+
+#ifndef NAME
+# define NAME(x) x
+#endif
 
 #ifndef USER_TYPE
 #  define USER_TYPE void*
