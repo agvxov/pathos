@@ -66,7 +66,7 @@ spacial_vector NAME(a_star) (
         kliter_t(open_nodes) min_iter = kl_begin(open_nodes);
         for (kliter_t(open_nodes) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
             if (fscore[AT_(kl_d(i))] < fscore[AT_(kl_d(min_iter))]) {
-                min_iter = (void*)i;
+                min_iter = i;
             }
         }
         spacial_t current_node = kl_d(min_iter);
