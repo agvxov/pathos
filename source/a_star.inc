@@ -63,8 +63,8 @@ spacial_vector NAME(a_star) (
 
     // ---
     while (kl_size(open_nodes) != 0) {
-        kliter_t(spacial_t) min_iter = kl_begin(open_nodes);
-        for (kliter_t(spacial_t) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
+        kliter_t(open_nodes) min_iter = kl_begin(open_nodes);
+        for (kliter_t(open_nodes) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
             if (fscore[AT_(kl_d(i))] < fscore[AT_(kl_d(min_iter))]) {
                 min_iter = (void*)i;
             }
@@ -98,7 +98,7 @@ spacial_vector NAME(a_star) (
                 fscore[AT_(potential_node)]    = tentative_cost + H(potential_node, end);
 
                 bool already_in_list = false;
-                for (kliter_t(spacial_t) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
+                for (kliter_t(open_nodes) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
                     if (kl_d(i).x == potential_node.x
                     &&  kl_d(i).y == potential_node.y) {
                         already_in_list = true;
