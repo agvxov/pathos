@@ -1,3 +1,5 @@
+#define NAME(x) x ## _clustered
+
 #include "a_star.inc"
 
 #define AT(a, s)  a[s.y * width + s.x]
