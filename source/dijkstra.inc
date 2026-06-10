@@ -1,6 +1,6 @@
 #include <string.h>
 #include <limits.h>
-#include <kvec.h>
+#include <hvec.h>
 
 #include "defaults.inc"
 
@@ -11,9 +11,9 @@ spacial_vector construct_dijkstra_path(
     [[maybe_unused]] USER_TYPE user_data
 ) {
     spacial_vector r;
-    kv_init(r);
+    hv_init(r);
 
-    kv_push(spacial_t, r, end);
+    hv_add(r, end);
 
     int min_distance = INT_MAX;
     spacial_t hit_node;
@@ -24,7 +24,7 @@ spacial_vector construct_dijkstra_path(
           *d_fn != DIRECTIONS_END;
           DIRECTIONS_NEXT(d_fn)
         ) {
-            spacial_t node = (*d_fn)(kv_A(r, kv_size(r)-1));
+            spacial_t node = (*d_fn)(hv_A(r, hv_size(r)-1));
             if (IS_WITHIN_BOUNDS(node, user_data)) {
                 if (distances[AT(node)] < min_distance) {
                     min_distance = distances[AT(node)];
@@ -33,9 +33,9 @@ spacial_vector construct_dijkstra_path(
             }
         }
 
-        kv_push(spacial_t, r, hit_node);
+        hv_add(r, hit_node);
 
-        if (CMP(kv_A(r, kv_size(r)-1), start)) {
+        if (CMP(hv_A(r, hv_size(r)-1), start)) {
             break;
         }
     }
@@ -102,7 +102,7 @@ spacial_vector dijkstra(
         }
 
         if (n == INT_MAX) {
-            kv_init(r);
+            hv_init(r);
             goto end;
         }
 

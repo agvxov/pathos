@@ -1,4 +1,4 @@
-#include <kvec.h>
+#include <hvec.h>
 
 #ifndef SPACIAL_T
 typedef struct {
@@ -9,7 +9,7 @@ typedef struct {
 #  define spacial_t SPACIAL_T
 #endif
 
-typedef kvec_t(spacial_t) spacial_vector;
+typedef hvec_t(spacial_t) spacial_vector;
 
 #define CMP(s1, s2) s1.x == s2.x && s1.y == s2.y
 

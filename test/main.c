@@ -1,8 +1,8 @@
-// @BAKE $CC -I../source -o $*.out $@ plumblism/source/plumblism.c -std=c23 -Wall -Wextra -Wpedantic -lm -ldictate -lraylib -lgvc -lcgraph -ggdb
+// @BAKE gcc -I../library/ -I../source/ -o $*.out $@ ../library/plumblism.c -std=c23 -Wall -Wextra -Wpedantic -lm -ldictate -lraylib -lgvc -lcgraph -ggdb
 #include <stdlib.h>
 #include <raylib.h>
-#include <kvec.h>
-#include "plumblism/source/plumblism.h"
+#include <hvec.h>
+#include <plumblism.h>
 #include <alloca.h>
 
 #include "simple_tile_map.inc"
@@ -97,13 +97,13 @@ signed main(void) {
             }
         }
 
-        for (size_t i = 0; i < kv_size(touched); i++) {
-            spacial_t t = kv_A(touched, i);
+        for (size_t i = 0; i < hv_size(touched); i++) {
+            spacial_t t = hv_A(touched, i);
             DrawRectangle(t.x*TILE_SIZE, t.y*TILE_SIZE, TILE_SIZE, TILE_SIZE, YELLOW);
         }
 
-        for (size_t i = 0; i < kv_size(edges); i++) {
-            edge_t e = kv_A(edges, i);
+        for (size_t i = 0; i < hv_size(edges); i++) {
+            edge_t e = hv_A(edges, i);
             DrawTileLine(e.a, e.b);
         }
 

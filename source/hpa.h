@@ -10,12 +10,12 @@ typedef struct {
     int distance;
 } edge_t;
 
-kvec_t(edge_t) edges;
+hvec_t(edge_t) edges;
 spacial_vector touched;
 
 static inline
 void add_edge(edge_t e) {
-    kv_push(edge_t, edges, e);
+    hv_add(edges, e);
 }
 
 //bool my_is_blank(const int i, [[maybe_unused]] void * d) {
@@ -24,11 +24,11 @@ void add_edge(edge_t e) {
 
 void build_inner_edges(int * map, cluster_t * c) {
     spacial_vector points = c->e;
-    for (size_t i = 0; i < kv_size(points); i++) {
-        for (size_t h = i; h < kv_size(points); h++) {
+    for (size_t i = 0; i < hv_size(points); i++) {
+        for (size_t h = i; h < hv_size(points); h++) {
             if (i == h) { continue; }
-            spacial_t a = kv_A(points, i);
-            spacial_t b = kv_A(points, h);
+            spacial_t a = hv_A(points, i);
+            spacial_t b = hv_A(points, h);
 
             // XXX
             //touched = a_star(a, b, my_is_blank, cluster_size*cluster_size);
@@ -39,13 +39,13 @@ void build_inner_edges(int * map, cluster_t * c) {
                 c
             );
 
-            if (kv_size(v) == 0) { continue; }
+            if (hv_size(v) == 0) { continue; }
 
-            kv_append(spacial_t, touched, v);
+            hv_add(touched, v);
             add_edge((edge_t) {
                 .a = a,
                 .b = b,
-                .distance = kv_size(v),
+                .distance = hv_size(v),
             });
         }
     }
@@ -71,8 +71,8 @@ void build_entrances(int *map, cluster_t * cluster1, cluster_t * cluster2, spaci
                     .distance = 1,
                 });
 
-                kv_push(spacial_t, cluster1->e, a);
-                kv_push(spacial_t, cluster2->e, b);
+                hv_add(cluster1->e, a);
+                hv_add(cluster2->e, b);
             }
         }
     }
@@ -86,13 +86,13 @@ void build_clusters(int * map) {
     cluster_t * clusters = malloc(cluster_n * sizeof(cluster_t));
     for (int i = 0; i < cluster_n; i++) {
         cluster_t * c = &OFF(clusters, i);
-        kv_init(c->e);
+        hv_init(c->e);
     }
 
     for (int y = 0; y < cluster_y_n; y++) {
         for (int x = 0; x < cluster_x_n; x++) {
             spacial_vector inner_points;
-            kv_init(inner_points);
+            hv_init(inner_points);
 
             spacial_t pos = (spacial_t){
                 .x = x,
@@ -162,8 +162,8 @@ void build_clusters(int * map) {
 }
 
 void hpa_preprocess(int * map) {
-    kv_init(edges);
-    kv_init(touched);
+    hv_init(edges);
+    hv_init(touched);
 
     build_clusters(map);
 }

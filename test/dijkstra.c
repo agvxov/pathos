@@ -1,4 +1,4 @@
-// @BAKE gcc -Iplumblism/source/ -I../source/ -o $*.out $@ plumblism/source/plumblism.c -lm -lraylib -ggdb -Wall -Wextra -Wpedantic
+// @BAKE gcc -I../library/ -I../source/ -o $*.out $@ ../library/plumblism.c -lm -lraylib -ggdb -Wall -Wextra -Wpedantic
 #include "simple_tile_map.inc"
 
 #include "test_common.h"
@@ -44,8 +44,8 @@ signed main(void) {
             }
         }
 
-        for (size_t i = 0; i < kv_size(v); i++) {
-            spacial_t t = kv_A(v, i);
+        for (size_t i = 0; i < hv_size(v); i++) {
+            spacial_t t = hv_A(v, i);
             DrawRectangle(t.x*TILE_SIZE, t.y*TILE_SIZE, TILE_SIZE, TILE_SIZE, YELLOW);
         }
 

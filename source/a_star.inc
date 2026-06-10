@@ -2,7 +2,7 @@
 #include "defaults.inc"
 
 // --- Core
-#include <klist.h>
+#include <hlist.h>
 #include <limits.h>
 
 spacial_vector NAME(construct_star)(
@@ -12,15 +12,15 @@ spacial_vector NAME(construct_star)(
     [[maybe_unused]] USER_TYPE user_data
 ) {
     spacial_vector r;
-    kv_init(r);
+    hv_init(r);
 
     spacial_t current_point = end;
     while (come_from[AT(current_point)]) {
         current_point = TO(come_from[AT(current_point)]);
-        kv_push(spacial_t, r, current_point);
+        hv_add(r, current_point);
     }
 
-    kv_push(spacial_t, r, start);
+    hv_add(r, start);
 
     return r;
 }
@@ -38,11 +38,11 @@ spacial_vector NAME(a_star) (
     int * come_from = (int*)ALLOC(n_tiles*sizeof(int));
     int * costs     = (int*)ALLOC(n_tiles*sizeof(int));
     int * fscore    = (int*)ALLOC(n_tiles*sizeof(int));
-    klist_t(spacial_t) open_nodes;
-    kl_init(open_nodes);
+    hlist_t(spacial_t) open_nodes;
+    hl_init(open_nodes);
 
     // ---
-    kl_add(spacial_t, open_nodes, start);
+    hl_add(open_nodes, start);
 
   #if 1
     for (size_t i = 0; i < n_tiles; i++) {
@@ -62,14 +62,14 @@ spacial_vector NAME(a_star) (
     fscore[AT_(start)] = H(start, end);
 
     // ---
-    while (kl_size(open_nodes) != 0) {
-        kliter_t(open_nodes) min_iter = kl_begin(open_nodes);
-        for (kliter_t(open_nodes) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
-            if (fscore[AT_(kl_d(i))] < fscore[AT_(kl_d(min_iter))]) {
+    while (hl_size(open_nodes) != 0) {
+        hliter_t(open_nodes) min_iter = hl_begin(open_nodes);
+        for (hliter_t(open_nodes) i = hl_begin(open_nodes); i; i = hl_next(open_nodes, i)) {
+            if (fscore[AT_(hl_d(i))] < fscore[AT_(hl_d(min_iter))]) {
                 min_iter = i;
             }
         }
-        spacial_t current_node = kl_d(min_iter);
+        spacial_t current_node = hl_d(min_iter);
 
         if (current_node.x == end.x
         &&  current_node.y == end.y) {
@@ -77,7 +77,7 @@ spacial_vector NAME(a_star) (
             goto end;
         }
 
-        kl_remove(open_nodes, min_iter);
+        hl_remove(open_nodes, min_iter);
 
         for (
           const direction_fn * d_fn = DIRECTIONS_BEGIN;
@@ -98,25 +98,25 @@ spacial_vector NAME(a_star) (
                 fscore[AT_(potential_node)]    = tentative_cost + H(potential_node, end);
 
                 bool already_in_list = false;
-                for (kliter_t(open_nodes) i = kl_begin(open_nodes); i; i = kl_next(open_nodes, i)) {
-                    if (kl_d(i).x == potential_node.x
-                    &&  kl_d(i).y == potential_node.y) {
+                for (hliter_t(open_nodes) i = hl_begin(open_nodes); i; i = hl_next(open_nodes, i)) {
+                    if (hl_d(i).x == potential_node.x
+                    &&  hl_d(i).y == potential_node.y) {
                         already_in_list = true;
                         break;
                     }
                 }
 
                 if (!already_in_list) {
-                    kl_add(spacial_t, open_nodes, potential_node);
+                    hl_add(open_nodes, potential_node);
                 }
             }
         }
     }
 
-    kv_init(r); // No path, empty return
+    hv_init(r); // No path, empty return
 
   end:
-    kl_destroy(open_nodes);
+    hl_delete(open_nodes);
     FREE(come_from);
     FREE(costs);
     FREE(fscore);
